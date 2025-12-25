@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Happy Birthday & Merry Christmas | 专属惊喜</title>
+    <title>Happy Birthday | 专属星空惊喜</title>
     <style>
-        /* 引入视频风格的字体：手写体标题 + 优雅正文 */
         @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+SC:wght@300;700;900&display=swap');
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
-            background-color: #050505;
+            background-color: #000000;
             overflow: hidden;
             font-family: 'Noto Serif SC', serif;
             color: #fff;
@@ -27,7 +26,6 @@
             z-index: 1;
         }
 
-        /* --- UI 层 --- */
         #ui-layer {
             position: fixed;
             top: 0;
@@ -36,82 +34,69 @@
             height: 100%;
             z-index: 10;
             pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        /* 1. 顶部标题 (常驻) */
+        /* 1. 顶部标题 (粒子发光质感) */
         .header-title {
             position: absolute;
-            top: 10%;
+            top: 8%;
             width: 100%;
             text-align: center;
             z-index: 20;
-            transition: top 1s;
+            pointer-events: none;
         }
         
         .main-title {
             font-family: 'Great Vibes', cursive;
-            font-size: 60px;
-            color: #fff;
-            text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f, 0 0 40px #ff007f; /* 霓虹发光 */
-            margin-bottom: 10px;
-            opacity: 0; /* 初始隐藏 */
-            transition: all 1s;
+            font-size: 70px;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 0 15px rgba(255, 0, 127, 0.6), 0 0 30px rgba(255, 0, 127, 0.4);
+            margin-bottom: 5px;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 1.5s, transform 1.5s;
         }
         
         .sub-title {
             font-size: 14px;
-            letter-spacing: 4px;
+            letter-spacing: 6px;
             color: rgba(255,255,255,0.7);
             text-transform: uppercase;
             opacity: 0;
+            font-weight: bold;
+            transition: opacity 1.5s 0.5s;
         }
 
         /* 2. 入场按钮 */
         .start-screen {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            pointer-events: auto;
             z-index: 30;
+            pointer-events: auto;
         }
 
         .magic-btn {
-            background: linear-gradient(45deg, #ff007f, #ffeb3b);
-            border: none;
-            border-radius: 30px;
-            padding: 15px 45px;
+            background: linear-gradient(135deg, #ff007f, #6a0dad);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 18px 50px;
             color: #fff;
             font-size: 20px;
-            font-weight: bold;
+            font-weight: 900;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
-            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.5);
+            transition: transform 0.2s, box-shadow 0.3s;
             font-family: 'Noto Serif SC', serif;
         }
         
         .magic-btn:hover {
-            transform: translate(-50%, -50%) scale(1.05);
-            box-shadow: 0 0 40px rgba(255, 0, 127, 0.8);
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 0, 127, 0.8);
         }
 
-        /* 3. 倒计时 */
-        .countdown {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 120px;
-            font-weight: bold;
-            color: rgba(255,255,255,0.9);
-            text-shadow: 0 0 30px rgba(255,255,255,0.5);
-            opacity: 0;
-            pointer-events: none;
-            font-family: Arial, sans-serif;
-        }
-
-        /* 4. 右侧控制栏 */
+        /* 3. 右侧控制栏 */
         .controls-panel {
             position: fixed;
             right: 20px;
@@ -126,281 +111,259 @@
         }
 
         .icon-btn {
-            width: 45px;
-            height: 45px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.3);
-            background: rgba(0,0,0,0.5);
-            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0, 0, 0, 0.6);
+            color: #eee;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
             transition: 0.3s;
-            backdrop-filter: blur(5px);
-            font-size: 20px;
+            backdrop-filter: blur(4px);
+            font-size: 18px;
         }
-        
-        .icon-btn:hover { transform: scale(1.1); border-color: #fff; }
-        .icon-btn.active { border-color: #ffd700; color: #ffd700; }
-        
-        /* 颜色选择器 */
-        .color-dot { width: 100%; height: 100%; border-radius: 50%; transform: scale(0.6); }
+        .icon-btn:hover { transform: scale(1.1); border-color: #fff; background: rgba(255, 255, 255, 0.2); }
+        .color-dot { width: 100%; height: 100%; border-radius: 50%; transform: scale(0.5); }
 
-        /* 5. 交互提示 */
+        /* 4. 交互提示 */
         .hint-box {
-            position: absolute;
-            bottom: 15%;
+            position: fixed;
+            bottom: 12%;
             width: 100%;
             text-align: center;
             opacity: 0;
-            transition: opacity 0.5s;
+            transition: opacity 0.8s;
             pointer-events: none;
+            z-index: 35;
         }
         .hint-text {
-            font-size: 18px;
+            font-size: 16px;
             color: #fff;
             margin-bottom: 15px;
-            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
             font-weight: bold;
+            letter-spacing: 1px;
         }
         .manual-trigger {
             pointer-events: auto;
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.3);
-            color: #eee;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-size: 14px;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 13px;
             cursor: pointer;
             transition: 0.3s;
+            backdrop-filter: blur(5px);
         }
-        .manual-trigger:hover { background: rgba(255,255,255,0.3); }
+        .manual-trigger:hover { background: rgba(255, 255, 255, 0.2); border-color: #fff; }
 
-        /* 6. 礼物盒 */
+        /* 5. 礼物盒 */
         .gift-container {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
             z-index: 50;
             cursor: pointer;
             pointer-events: auto;
             display: none;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
         }
-        
         .gift-icon {
             font-size: 70px;
-            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
-            animation: bounce 2s infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8));
+            animation: floatGift 3s ease-in-out infinite;
         }
-        
         .gift-label {
-            margin-top: 15px;
-            font-size: 16px;
+            margin-top: 10px;
+            font-size: 14px;
             color: #ffd700;
             background: rgba(0,0,0,0.7);
-            padding: 8px 15px;
-            border-radius: 15px;
-            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        @keyframes floatGift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
         }
 
-        /* 7. 信件卡片 & 遮罩层 */
+        /* 6. 信件弹窗 */
         .letter-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.7);
+            background: rgba(0,0,0,0.85);
             z-index: 90;
             display: none;
             opacity: 0;
             pointer-events: auto;
+            backdrop-filter: blur(10px);
         }
-
         .letter-modal {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.9);
+            position: relative;
             width: 85%;
-            max-width: 450px;
-            background: rgba(25, 25, 35, 0.95);
-            backdrop-filter: blur(25px);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 20px;
+            max-width: 480px;
+            background: linear-gradient(145deg, rgba(25, 25, 35, 0.98), rgba(10, 10, 15, 0.99));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
             padding: 35px;
-            box-shadow: 0 0 60px rgba(0,0,0,0.9);
+            box-shadow: 0 0 60px rgba(255, 0, 127, 0.15);
             z-index: 100;
             opacity: 0;
             pointer-events: auto;
             text-align: left;
             display: none;
         }
-        
         .letter-header {
             text-align: center;
-            font-size: 26px;
+            font-size: 24px;
             color: #ff007f;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             border-bottom: 1px solid rgba(255,255,255,0.1);
             padding-bottom: 15px;
-            font-weight: bold;
+            font-weight: 900;
+            letter-spacing: 2px;
         }
-        
         .letter-body {
-            font-size: 16px;
-            line-height: 1.9;
+            font-size: 15px;
+            line-height: 2.0;
             color: #eee;
-            min-height: 220px;
+            min-height: 200px;
             white-space: pre-wrap;
+            font-weight: 500;
         }
-        
         .close-btn {
             position: absolute;
             top: 15px;
             right: 20px;
-            color: #fff;
+            color: #888;
             cursor: pointer;
-            font-size: 28px;
-            opacity: 0.8;
+            font-size: 24px;
             transition: 0.3s;
         }
-        .close-btn:hover { opacity: 1; transform: scale(1.1); color: #ff007f; }
+        .close-btn:hover { color: #fff; }
 
-        /* 弹幕样式升级 */
+        /* 弹幕 */
         .danmaku {
             position: fixed;
             white-space: nowrap;
-            color: rgba(255, 255, 255, 0.95);
-            font-size: 24px; /* 字体加大 */
-            font-weight: 900; /* 加粗 */
+            color: #fff;
+            font-size: 24px; 
+            font-weight: 900;
             pointer-events: none;
             z-index: 5;
-            text-shadow: 0 0 8px rgba(0,0,0,0.8), 0 0 15px currentColor; /* 发光字 */
+            text-shadow: 0 0 10px currentColor;
             font-family: 'Noto Serif SC', serif;
+            opacity: 0.9;
         }
-
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     </style>
 </head>
 <body>
 
-    <!-- 音乐 -->
     <audio id="bgm" loop>
         <source src="./bgm.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- 3D 画布 -->
     <div id="canvas-container"></div>
 
-    <!-- UI 交互层 -->
     <div id="ui-layer">
         
-        <!-- 标题 -->
         <div class="header-title">
             <div class="main-title" id="main-title">Happy Birthday</div>
             <div class="sub-title" id="sub-title">Best Wishes For Sisi</div>
         </div>
 
-        <!-- 1. 入场 -->
         <div class="start-screen" id="start-screen">
-            <button class="magic-btn" id="start-btn">✨ 进入魔法世界</button>
+            <button class="magic-btn" id="start-btn">✨ 进入魔法星空</button>
         </div>
 
-        <!-- 2. 倒计时 -->
-        <div class="countdown" id="countdown"></div>
+        <!-- 注意：这里的文字倒计时已移除，改为3D粒子显示 -->
 
-        <!-- 3. 右侧控制栏 -->
         <div class="controls-panel" id="controls">
-            <div class="icon-btn" id="music-btn">🎵</div>
+            <div class="icon-btn" id="music-btn" title="音乐">🎵</div>
             <div class="icon-btn" id="letter-btn" title="查看信件">✉️</div>
+            <div class="icon-btn" id="danmaku-btn" title="弹幕" style="color: #ffd700; border-color: #ffd700;">💬</div>
             <div style="height: 10px;"></div>
-            <div class="icon-btn" onclick="changeColor('pink')" title="少女粉"><div class="color-dot" style="background:#ff007f"></div></div>
+            <div class="icon-btn" onclick="changeColor('pink')" title="梦幻粉"><div class="color-dot" style="background:#ff007f"></div></div>
             <div class="icon-btn" onclick="changeColor('blue')" title="冰雪蓝"><div class="color-dot" style="background:#00f2ff"></div></div>
             <div class="icon-btn" onclick="changeColor('christmas')" title="圣诞风"><div class="color-dot" style="background:linear-gradient(135deg, #ff0000 50%, #00ff00 50%)"></div></div>
         </div>
 
-        <!-- 4. 吹气提示 -->
         <div class="hint-box" id="blow-hint">
             <div class="hint-text">🎂 许个愿，然后对着麦克风吹气</div>
             <button class="manual-trigger" id="manual-blow">或者点击这里吹灭</button>
         </div>
 
-        <!-- 5. 礼物盒 -->
         <div class="gift-container" id="gift-box">
             <div class="gift-icon">🎁</div>
-            <div class="gift-label">点击查收你的专属信件</div>
+            <div class="gift-label">点击查收专属信件</div>
         </div>
 
-        <!-- 6. 信件弹窗 -->
         <div class="letter-overlay" id="letter-overlay"></div>
         <div class="letter-modal" id="letter-modal">
             <div class="close-btn" id="close-btn">×</div>
             <div class="letter-header">致最特别的你 💌</div>
             <div class="letter-body" id="letter-content"></div>
-            <!-- 第二部分按钮 -->
             <div id="secret-btn-container" style="text-align: center; display: none; margin-top: 25px;">
-                <button class="manual-trigger" id="secret-btn" style="background: linear-gradient(45deg, #ff007f, #ff6b6b); border: none; padding: 10px 30px; font-weight: bold;">还有话对你说... 👉</button>
+                <button class="manual-trigger" id="secret-btn" style="background: linear-gradient(90deg, #ff007f, #b620e0); border: none; padding: 10px 30px; font-weight: bold; font-size: 14px; box-shadow: 0 5px 15px rgba(255,0,127,0.3);">还有话对你说... 👉</button>
             </div>
         </div>
     </div>
 
-    <!-- 脚本 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
     <script>
-        // --- 核心配置 ---
         const CONFIG = {
             avatarUrl: './avatar.jpg',
             letterText: `生日快乐！^1000 
-愿这个冬天对你格外温柔。^1200 
-你不必奔赴喧闹，只要安静地闪亮。^1000 
+愿这个冬天对你格外温柔。^800 
+你不必奔赴喧闹，只要安静地闪亮。^800 
 这一岁走到这里，停顿、沉淀，^800 
-都在悄悄为更好的明天蓄力。^1000 
-今天，是你的生日，也是圣诞的夜晚。^1500 
-愿你在被祝福包围的时刻，心是暖的，眼里有光。^1200 
-生日快乐，圣诞快乐。^1800 
-愿新一岁的你，温润、自在，也闪闪发光^2000 
+都在悄悄为更好的明天蓄力。^800 
+今天，是你的生日，也是圣诞的夜晚。^1000 
+愿你在被祝福包围的时刻，心是暖的，眼里有光。^1000 
+生日快乐，圣诞快乐。^1200 
+愿新一岁的你，温润、自在，也闪闪发光^1500 
 —— 送给最特别的思思公主 🎄🎂✨`, 
-            secretText: `祝思思生日快乐，也祝公主圣诞快乐！🎄🎂✨^1200 
-嘿，其实我一直记得你的生日，因为在高三那个被疫情包围的冬天，你也没有忘记我的生日。^1500 
-在学业最紧、日子最乱的时候，你还是认真地记住了我的生日，还送了我一份用心准备的礼物。^1200 
-那件事，我一直放在心里。^1000 
-所以今年，也想用自己的方式，给你准备一份小小的、专属你的生日祝福。^1200 
+            secretText: `祝思思生日快乐，也祝公主圣诞快乐！🎄🎂✨^1000 
+嘿，其实我一直记得你的生日，因为在高三那个被疫情包围的冬天，你也没有忘记我的生日。^1000 
+在学业最紧、日子最乱的时候，你还是认真地记住了我的生日，还送了我一份用心准备的礼物。^800 
+那件事，我一直放在心里。^800 
+所以今年，也想用自己的方式，给你准备一份小小的、专属你的生日祝福。^800 
 不复杂，但是真心。^800 
-希望接下来的日子里，你还能继续保持朋友圈里那种状态——轻松、明亮、开心（笑）。^1500 
-愿你天天顺顺利利，也一直幸福美满。^2000 
+希望接下来的日子里，你还能继续保持朋友圈里那种状态——轻松、明亮、开心（笑）。^1000 
+愿你天天顺顺利利，也一直幸福美满。^1500 
 —— 征蓬`,
-            
-            // 配色方案
             themes: {
-                pink: { primary: 0xff007f, secondary: 0xffd700 }, // 粉金
-                blue: { primary: 0x00f2ff, secondary: 0xffffff }, // 冰蓝
-                christmas: { primary: 0xff0000, secondary: 0x00ff00 } // 圣诞红绿
+                pink: { primary: 0xff007f, secondary: 0x4b0082, shadow: 'rgba(255, 0, 127, 0.8)' }, 
+                blue: { primary: 0x00f2ff, secondary: 0x003366, shadow: 'rgba(0, 242, 255, 0.8)' }, 
+                christmas: { primary: 0xff0000, secondary: 0x00ff00, shadow: 'rgba(255, 0, 0, 0.8)' }
             }
         };
 
-        // 全局变量
         let scene, camera, renderer, controls;
-        let particleSystem, uniforms;
+        let particleSystem, bokehSystem, backgroundStars, numberSystem;
+        let uniforms, bokehUniforms;
         let photoMesh, frameMesh;
         let audioContext, analyser, dataArray;
         let isCandleOut = false;
+        let isDanmakuActive = true;
+        let isLetterRead = false;
         let flameParticles = [];
         let currentTheme = 'pink';
+        let danmakuInterval;
 
-        // UI 引用
         const UI = {
             startBtn: document.getElementById('start-btn'),
             startScreen: document.getElementById('start-screen'),
-            countdown: document.getElementById('countdown'),
             mainTitle: document.getElementById('main-title'),
             subTitle: document.getElementById('sub-title'),
             controls: document.getElementById('controls'),
@@ -413,19 +376,20 @@
             secretBtn: document.getElementById('secret-btn'),
             closeBtn: document.getElementById('close-btn'),
             letterBtn: document.getElementById('letter-btn'),
+            danmakuBtn: document.getElementById('danmaku-btn'),
             bgm: document.getElementById('bgm'),
             musicBtn: document.getElementById('music-btn')
         };
 
-        // --- 1. 初始化 ---
         function init() {
             scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x050505, 0.03);
+            scene.background = new THREE.Color(0x000000);
+            scene.fog = new THREE.FogExp2(0x000000, 0.012); 
 
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
             camera.position.set(0, 0, 18);
 
-            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer = new THREE.WebGLRenderer({ antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             document.getElementById('canvas-container').appendChild(renderer.domElement);
@@ -433,16 +397,19 @@
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
             controls.autoRotate = true;
-            controls.autoRotateSpeed = 1.0;
+            controls.autoRotateSpeed = 0.5;
             controls.enabled = false;
 
-            createParticleSystem();
+            createBackgroundStars();
+            createBokehParticles();
+            createCakeSystem(); 
+
             createPhoto();
             
-            // 绑定交互
             UI.startBtn.addEventListener('click', startSequence);
             document.getElementById('manual-blow').addEventListener('click', blowOutCandle);
             UI.musicBtn.addEventListener('click', toggleMusic);
+            UI.danmakuBtn.addEventListener('click', toggleDanmaku);
             UI.giftBox.addEventListener('click', openLetter);
             UI.letterBtn.addEventListener('click', openLetter);
             UI.closeBtn.addEventListener('click', closeLetter);
@@ -450,128 +417,290 @@
             UI.secretBtn.addEventListener('click', showSecretMessage);
             
             window.addEventListener('resize', onResize);
-            
             animate();
         }
 
-        // --- 2. 流程控制 ---
+        // --- 核心流程控制 ---
         function startSequence() {
             if(!audioContext) {
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
                 UI.bgm.play().then(() => UI.musicBtn.classList.add('active')).catch(() => {});
             }
 
+            // UI 退出
             gsap.to(UI.startScreen, { opacity: 0, duration: 0.5, onComplete: () => UI.startScreen.style.display = 'none' });
-            gsap.to(UI.mainTitle, { opacity: 1, duration: 1, delay: 0.5 });
-            gsap.to(UI.subTitle, { opacity: 1, duration: 1, delay: 0.8 });
-
-            runCountdown(3, () => {
-                transformParticles('cake', 3); // 变成蛋糕
-                
-                gsap.to(UI.controls, { opacity: 1, duration: 1, delay: 2 });
-                UI.blowHint.style.display = 'block';
-                gsap.to(UI.blowHint, { opacity: 1, duration: 1, delay: 3 });
-                
-                startMic();
-            });
-        }
-
-        function runCountdown(num, callback) {
-            UI.countdown.innerText = num;
-            UI.countdown.style.opacity = 1;
             
-            const tl = gsap.timeline();
-            tl.fromTo(UI.countdown, { scale: 0.5, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 0.5, ease: "back.out" })
-              .to(UI.countdown, { scale: 1.5, opacity: 0, duration: 0.5, delay: 0.2 });
+            // 相机运镜
+            gsap.to(camera.position, { 
+                z: 14, 
+                duration: 2.0, 
+                ease: "power2.out"
+            });
 
-            if(num > 1) {
-                setTimeout(() => runCountdown(num - 1, callback), 1200);
-            } else {
-                setTimeout(callback, 1200);
-            }
+            // 启动粒子倒计时
+            runParticleCountdown(3);
         }
 
-        // --- 3. 粒子系统 (升级版：含圣诞树) ---
-        function createParticleSystem() {
-            const count = 25000; // 增加粒子数量
+        // --- 粒子倒计时逻辑 ---
+        function runParticleCountdown(num) {
+            if (num < 1) {
+                // 倒计时结束，显示蛋糕
+                if(numberSystem) scene.remove(numberSystem);
+                
+                // 蛋糕变换
+                transformParticles('cake', 2.0);
+                
+                // UI 显示
+                setTimeout(() => {
+                    UI.mainTitle.style.opacity = 1;
+                    UI.mainTitle.style.transform = 'translateY(0)';
+                    UI.subTitle.style.opacity = 1;
+                    
+                    gsap.to(UI.controls, { opacity: 1, duration: 1 });
+                    UI.blowHint.style.display = 'block';
+                    gsap.to(UI.blowHint, { opacity: 1, duration: 1, delay: 0.5 });
+                    
+                    startMic();
+                }, 1500);
+                
+                return;
+            }
+
+            // 创建当前数字的粒子系统
+            createNumberParticles(num);
+            
+            // 数字动画：淡入 -> 停留 -> 炸裂消失
+            gsap.fromTo(numberSystem.material, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+            gsap.to(numberSystem.scale, { x: 1.1, y: 1.1, z: 1.1, duration: 0.8 }); // 微放大
+            
+            setTimeout(() => {
+                // 炸裂效果
+                const positions = numberSystem.geometry.attributes.position.array;
+                for(let i=0; i<positions.length; i+=3) {
+                    positions[i] += (Math.random()-0.5) * 5;
+                    positions[i+1] += (Math.random()-0.5) * 5;
+                    positions[i+2] += (Math.random()) * 5;
+                }
+                numberSystem.geometry.attributes.position.needsUpdate = true;
+                
+                gsap.to(numberSystem.material, { 
+                    opacity: 0, 
+                    duration: 0.2, 
+                    onComplete: () => {
+                        scene.remove(numberSystem);
+                        runParticleCountdown(num - 1);
+                    }
+                });
+            }, 800);
+        }
+
+        // 辅助：生成数字粒子
+        function createNumberParticles(num) {
+            if(numberSystem) scene.remove(numberSystem);
+            
+            // 使用 Canvas 绘制数字获取像素点
+            const canvas = document.createElement('canvas');
+            canvas.width = 100;
+            canvas.height = 100;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0,0,100,100);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 80px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(num, 50, 50);
+            
+            const imgData = ctx.getImageData(0,0,100,100);
+            const positions = [];
+            
+            for(let y=0; y<100; y+=2) {
+                for(let x=0; x<100; x+=2) {
+                    if(imgData.data[(y*100+x)*4] > 128) {
+                        // 将2D坐标映射到3D空间
+                        positions.push(
+                            (x - 50) * 0.15, 
+                            -(y - 50) * 0.15 + 1.0, // 稍微抬高
+                            (Math.random()-0.5) * 0.5
+                        );
+                    }
+                }
+            }
+            
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            const mat = new THREE.PointsMaterial({ 
+                color: 0xff007f, // 粉色数字
+                size: 0.15, 
+                transparent: true, 
+                opacity: 0 
+            });
+            
+            numberSystem = new THREE.Points(geo, mat);
+            scene.add(numberSystem);
+        }
+
+        // --- 场景与粒子 ---
+        function createBackgroundStars() {
+            const count = 4000;
+            const geo = new THREE.BufferGeometry();
+            const pos = [];
+            for(let i=0; i<count; i++) {
+                pos.push((Math.random()-0.5)*250, (Math.random()-0.5)*250, (Math.random()-0.5)*150 - 50);
+            }
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+            const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.12, transparent: true, opacity: 0.7 });
+            backgroundStars = new THREE.Points(geo, mat);
+            scene.add(backgroundStars);
+        }
+
+        function createBokehParticles() {
+            const count = 300;
+            const geo = new THREE.BufferGeometry();
+            const pos = [];
+            const sizes = [];
+            
+            for(let i=0; i<count; i++) {
+                const r = 20 + Math.random() * 60;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.random() * Math.PI;
+                pos.push(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
+                sizes.push(Math.random()); 
+            }
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+            geo.setAttribute('aSize', new THREE.Float32BufferAttribute(sizes, 1));
+
+            bokehUniforms = {
+                uTime: { value: 0 },
+                uColor: { value: new THREE.Color(0xff007f) }, 
+                uScale: { value: renderer.getPixelRatio() }
+            };
+
+            const mat = new THREE.ShaderMaterial({
+                uniforms: bokehUniforms,
+                vertexShader: `
+                    uniform float uTime;
+                    uniform float uScale;
+                    attribute float aSize;
+                    varying float vAlpha;
+                    void main() {
+                        vec3 pos = position;
+                        pos.y += sin(uTime * 0.3 + pos.x * 0.1) * 0.5;
+                        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                        gl_Position = projectionMatrix * mvPosition;
+                        gl_PointSize = (25.0 * aSize + 5.0) * uScale * (10.0 / -mvPosition.z);
+                        vAlpha = 0.3 + 0.4 * sin(uTime + aSize * 10.0);
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 uColor;
+                    varying float vAlpha;
+                    void main() {
+                        float d = distance(gl_PointCoord, vec2(0.5));
+                        if(d > 0.5) discard;
+                        float strength = pow(1.0 - d * 2.0, 2.5);
+                        gl_FragColor = vec4(uColor, strength * vAlpha);
+                    }
+                `,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            bokehSystem = new THREE.Points(geo, mat);
+            scene.add(bokehSystem);
+        }
+
+        // 还原图片中的蛋糕形态 (Simple & Elegant)
+        function createCakeSystem() {
+            const count = 30000;
             const geometry = new THREE.BufferGeometry();
             const positions = [];
             const sizes = [];
-            const colors = [];
-            const mixFactors = []; // 0=Primary, 1=Secondary, 0.5=Mix
+            const mixFactors = []; 
 
             const cakePos = [];
-            const treePos = []; // 新增：圣诞树形状
             const ringPos = [];
 
             for(let i=0; i<count; i++) {
-                // 1. 初始随机位置
-                const r = 30 + Math.random() * 20;
+                // 初始位置：散开
+                const r = 60 + Math.random() * 20;
                 const theta = Math.random() * Math.PI * 2;
                 const phi = Math.random() * Math.PI;
                 positions.push(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
                 
-                sizes.push(Math.random());
+                // 粒子大小随机，模拟点云
+                sizes.push(0.5 + Math.random() * 0.8); 
                 let mix = Math.random();
 
-                // 2. 蛋糕形态
+                // 1. 蛋糕形态 (双层点阵)
                 let cx, cy, cz;
-                if(i < count * 0.5) { // 底座
-                    const cr = Math.sqrt(Math.random()) * 3.5;
-                    const cth = Math.random() * Math.PI * 2;
-                    cx = cr * Math.cos(cth); cz = cr * Math.sin(cth);
-                    cy = (Math.random()-0.5)*1.8 - 1.0;
-                    mix = 0; 
-                } else if (i < count * 0.9) { // 顶层
-                    const cr = Math.sqrt(Math.random()) * 2.5;
-                    const cth = Math.random() * Math.PI * 2;
-                    cx = cr * Math.cos(cth); cz = cr * Math.sin(cth);
-                    cy = Math.random() * 1.2 + 0.5;
-                    mix = 1;
-                } else if (i < count * 0.96) { // 蜡烛
-                    const cr = Math.random() * 0.15;
-                    const cth = Math.random() * Math.PI * 2;
-                    cx = cr * Math.cos(cth); cz = cr * Math.sin(cth);
-                    cy = 1.7 + Math.random() * 1.5;
-                } else { // 火焰
-                    const cr = Math.random() * 0.1;
-                    const cth = Math.random() * Math.PI * 2;
-                    cx = cr * Math.cos(cth); cz = cr * Math.sin(cth);
-                    cy = 3.3 + Math.random() * 0.6;
-                    flameParticles.push(i);
+                
+                // 周围氛围粒子 (参考图片中的漂浮点)
+                if(i < count * 0.15) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const rad = 3.5 + Math.random() * 3.0; 
+                    cx = rad * Math.cos(angle);
+                    cz = rad * Math.sin(angle);
+                    cy = (Math.random() - 0.5) * 5;
+                    mix = 1; // 辅色 (光斑)
+                } else {
+                    // 蛋糕主体
+                    const layer = Math.random();
+                    if(layer < 0.55) { // 底层 (深粉)
+                        const angle = Math.random() * Math.PI * 2;
+                        const rad = Math.sqrt(Math.random()) * 3.2; 
+                        cx = rad * Math.cos(angle); 
+                        cz = rad * Math.sin(angle);
+                        cy = (Math.random() - 0.5) * 1.5 - 0.8;
+                        mix = 0; // 主色
+                    } else if (layer < 0.95) { // 顶层 (浅粉/白)
+                        const angle = Math.random() * Math.PI * 2;
+                        const rad = Math.sqrt(Math.random()) * 2.2;
+                        cx = rad * Math.cos(angle);
+                        cz = rad * Math.sin(angle);
+                        cy = Math.random() * 1.0 + 0.6;
+                        mix = 0.5; // 混合色
+                    } else { // 蜡烛 & 火焰
+                        if(Math.random() < 0.7) {
+                            // 烛身
+                            const angle = Math.random() * Math.PI * 2;
+                            const rad = Math.random() * 0.15;
+                            cx = rad * Math.cos(angle);
+                            cz = rad * Math.sin(angle);
+                            cy = 1.6 + Math.random() * 1.2;
+                            mix = 1; 
+                        } else {
+                            // 火焰
+                            const angle = Math.random() * Math.PI * 2;
+                            const rad = Math.random() * 0.1;
+                            cx = rad * Math.cos(angle);
+                            cz = rad * Math.sin(angle);
+                            cy = 3.0 + Math.random() * 0.5;
+                            flameParticles.push(i);
+                            mix = 0;
+                        }
+                    }
                 }
                 cakePos.push(cx, cy, cz);
-
-                // 3. 圣诞树形态 (圆锥体 + 螺旋)
-                let tx, ty, tz;
-                const h = Math.random() * 5; // 高度 0-5
-                const tr = (5 - h) * 0.6 * Math.random(); // 底部宽，顶部尖
-                const tTheta = Math.random() * Math.PI * 2;
-                tx = tr * Math.cos(tTheta);
-                tz = tr * Math.sin(tTheta);
-                ty = h - 2.5; // 居中
-                treePos.push(tx, ty, tz);
-
-                // 4. 星系形态 (更丰富的扩散)
-                const rr = 5.0 + Math.random() * 10.0;
-                const rth = Math.random() * Math.PI * 2;
-                ringPos.push(rr * Math.cos(rth), (Math.random()-0.5)*2.0, rr * Math.sin(rth));
-                
                 mixFactors.push(mix);
-                colors.push(1,1,1);
+
+                // 2. 炸开后的星系环 (保持简单)
+                const rr = 5.0 + Math.random() * 15.0;
+                const rth = Math.random() * Math.PI * 2;
+                ringPos.push(rr * Math.cos(rth), (Math.random()-0.5)*3.0, rr * Math.sin(rth));
             }
 
             geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
             geometry.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1));
             geometry.setAttribute('mixFactor', new THREE.Float32BufferAttribute(mixFactors, 1));
             
-            geometry.userData = { currentPos: positions, cakePos: cakePos, treePos: treePos, ringPos: ringPos };
+            geometry.userData = { currentPos: positions, cakePos: cakePos, ringPos: ringPos };
 
             uniforms = {
                 uTime: { value: 0 },
                 uScale: { value: renderer.getPixelRatio() },
-                uColor1: { value: new THREE.Color(CONFIG.themes.pink.primary) },
-                uColor2: { value: new THREE.Color(CONFIG.themes.pink.secondary) }
+                uColorPrimary: { value: new THREE.Color(CONFIG.themes.pink.primary) }, 
+                uColorSecondary: { value: new THREE.Color(CONFIG.themes.pink.secondary) }
             };
 
             const material = new THREE.ShaderMaterial({
@@ -582,25 +711,18 @@
                     attribute float size;
                     attribute float mixFactor;
                     varying vec3 vColor;
-                    uniform vec3 uColor1;
-                    uniform vec3 uColor2;
+                    uniform vec3 uColorPrimary;
+                    uniform vec3 uColorSecondary;
                     
                     void main() {
-                        vColor = mix(uColor1, uColor2, mixFactor);
-                        
-                        // 圣诞氛围：偶尔有粒子闪烁成白色(雪花/彩灯)
-                        float sparkle = sin(uTime * 5.0 + size * 10.0);
-                        if(sparkle > 0.95) vColor = vec3(1.0);
+                        // 简单的颜色混合
+                        if(mixFactor < 0.1) vColor = uColorPrimary;
+                        else if(mixFactor > 0.9) vColor = uColorPrimary + vec3(0.2); // 氛围点更亮
+                        else vColor = mix(uColorPrimary, vec3(1.0), 0.7); // 顶层偏白
 
                         vec3 pos = position;
-                        // 螺旋上升动画
-                        float angle = uTime * 0.2 * (1.0 - size);
-                        float ca = cos(angle);
-                        float sa = sin(angle);
-                        // pos.x = pos.x * ca - pos.z * sa;
-                        // pos.z = pos.x * sa + pos.z * ca;
-
-                        pos.y += sin(uTime * 2.0 + pos.x) * 0.05;
+                        // 微微浮动
+                        pos.y += sin(uTime * 2.0 + pos.x) * 0.02;
                         
                         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
                         gl_Position = projectionMatrix * mvPosition;
@@ -612,9 +734,9 @@
                     void main() {
                         float d = distance(gl_PointCoord, vec2(0.5));
                         if(d > 0.5) discard;
-                        // 更加梦幻的光晕
-                        float strength = pow(1.0 - d * 2.0, 3.0);
-                        gl_FragColor = vec4(vColor, strength * 0.9);
+                        // 经典的点阵质感，中心实，边缘虚
+                        float strength = pow(1.0 - d * 2.0, 2.0);
+                        gl_FragColor = vec4(vColor, strength);
                     }
                 `,
                 transparent: true,
@@ -626,29 +748,21 @@
             scene.add(particleSystem);
         }
 
-        // --- 4. 换肤功能 ---
         function changeColor(themeName) {
             currentTheme = themeName;
             const theme = CONFIG.themes[themeName];
             
-            gsap.to(uniforms.uColor1.value, { 
-                r: new THREE.Color(theme.primary).r, g: new THREE.Color(theme.primary).g, b: new THREE.Color(theme.primary).b, duration: 1 
-            });
-            gsap.to(uniforms.uColor2.value, { 
-                r: new THREE.Color(theme.secondary).r, g: new THREE.Color(theme.secondary).g, b: new THREE.Color(theme.secondary).b, duration: 1 
-            });
-            
-            // 圣诞模式特殊处理：切换标题
-            if(themeName === 'christmas') {
-                UI.mainTitle.innerText = 'Merry Christmas';
-                UI.mainTitle.style.textShadow = '0 0 10px #ff0000, 0 0 20px #00ff00';
-            } else {
-                UI.mainTitle.innerText = 'Happy Birthday';
-                UI.mainTitle.style.textShadow = '0 0 10px #ff007f, 0 0 20px #ff007f';
-            }
+            // 粒子变色
+            gsap.to(uniforms.uColorPrimary.value, { r: new THREE.Color(theme.primary).r, g: new THREE.Color(theme.primary).g, b: new THREE.Color(theme.primary).b, duration: 1 });
+            gsap.to(uniforms.uColorSecondary.value, { r: new THREE.Color(theme.secondary).r, g: new THREE.Color(theme.secondary).g, b: new THREE.Color(theme.secondary).b, duration: 1 });
+            gsap.to(bokehUniforms.uColor.value, { r: new THREE.Color(theme.primary).r, g: new THREE.Color(theme.primary).g, b: new THREE.Color(theme.primary).b, duration: 1 });
+
+            // 字体变色
+            UI.mainTitle.style.textShadow = `0 0 10px ${theme.shadow}, 0 0 30px ${theme.shadow}`;
+            if(themeName === 'christmas') UI.mainTitle.innerText = 'Merry Christmas';
+            else UI.mainTitle.innerText = 'Happy Birthday';
         }
 
-        // --- 5. 交互：吹灭 ---
         function startMic() {
             if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
                 navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
@@ -677,85 +791,74 @@
 
             gsap.to(UI.blowHint, { opacity: 0, onComplete: () => UI.blowHint.style.display='none' });
 
-            // 🌟 惊喜融合：先变成圣诞树，再炸开
-            changeColor('christmas'); // 自动切换到圣诞色
-            transformParticles('tree', 2); // 变身圣诞树
+            // 炸开成星系
+            transformParticles('ring', 3);
             
-            // 播放圣诞文字效果
             setTimeout(() => {
-                UI.mainTitle.innerText = "Merry Christmas";
-                UI.subTitle.innerText = "AND HAPPY BIRTHDAY";
-            }, 1000);
-
-            // 3秒后炸开成星系，并显示照片
-            setTimeout(() => {
-                changeColor('pink'); // 切回粉色温馨
-                transformParticles('ring', 3);
+                gsap.to(photoMesh.material, { opacity: 1, duration: 2 });
+                gsap.to(frameMesh.material, { opacity: 0.8, duration: 2 });
                 
-                setTimeout(() => {
-                    gsap.to(photoMesh.material, { opacity: 1, duration: 2 });
-                    gsap.to(frameMesh.material, { opacity: 0.8, duration: 2 });
-                    startDanmaku();
-                    controls.enabled = true;
-                    
-                    // 显示礼物盒
-                    UI.giftBox.style.display = 'flex';
-                    gsap.from(UI.giftBox, { scale: 0, rotation: 180, duration: 1, ease: "elastic.out(1, 0.5)" });
-                }, 1000);
-            }, 4000);
+                if(isDanmakuActive) startDanmaku(); 
+                
+                controls.enabled = true;
+                UI.giftBox.style.display = 'flex';
+                gsap.from(UI.giftBox, { scale: 0, rotation: 180, duration: 1, ease: "elastic.out(1, 0.5)" });
+            }, 1000);
         }
 
-        // --- 6. 弹幕逻辑 (全面升级) ---
+        function toggleDanmaku() {
+            isDanmakuActive = !isDanmakuActive;
+            const btn = UI.danmakuBtn;
+            if(isDanmakuActive) {
+                btn.style.borderColor = '#ffd700';
+                btn.style.color = '#ffd700';
+                if(isCandleOut) startDanmaku(); 
+            } else {
+                btn.style.borderColor = '#555';
+                btn.style.color = '#555';
+                if(danmakuInterval) clearInterval(danmakuInterval);
+                document.querySelectorAll('.danmaku').forEach(el => el.remove());
+            }
+        }
+
         function startDanmaku() {
-            const words = [
-                "生日快乐", "圣诞快乐", "岁岁平安", "前程似锦", 
-                "吉星高照", "万事胜意", "好运连连", "平安喜乐", 
-                "未来可期", "暴富暴美", "心想事成", "可可爱爱",
-                "永远十八", "星河滚烫", "人间值得", "天天开心"
-            ];
-            
+            if(danmakuInterval) clearInterval(danmakuInterval);
+            if(!isDanmakuActive) return;
+
+            const words = ["生日快乐", "圣诞快乐", "岁岁平安", "前程似锦", "吉星高照", "万事胜意", "好运连连", "平安喜乐", "未来可期", "暴富暴美", "心想事成", "可可爱爱"];
             const colors = ['#ff007f', '#ffd700', '#00f2ff', '#ffffff', '#ff0000', '#00ff00'];
 
-            setInterval(() => {
+            danmakuInterval = setInterval(() => {
+                if(!isDanmakuActive) return;
                 const d = document.createElement('div');
                 d.className = 'danmaku';
                 d.innerText = words[Math.floor(Math.random()*words.length)];
-                
-                // 随机大小 (24px - 44px)
-                const size = 24 + Math.random() * 20;
-                d.style.fontSize = size + 'px';
-                
-                // 随机颜色
+                d.style.fontSize = (24 + Math.random() * 20) + 'px';
                 d.style.color = colors[Math.floor(Math.random()*colors.length)];
-                
-                // 全屏分布 (5% - 90%)
                 d.style.top = (5 + Math.random() * 85) + '%';
                 d.style.left = '100%';
-                
                 document.body.appendChild(d);
-                
-                // 速度随机
-                const duration = 6 + Math.random() * 6;
-                gsap.to(d, { 
-                    x: -window.innerWidth - 300, 
-                    duration: duration, 
-                    ease: 'none', 
-                    onComplete:()=>d.remove() 
-                });
-            }, 500); // 频率加密
+                gsap.to(d, { x: -window.innerWidth - 300, duration: 8 + Math.random() * 6, ease: 'none', onComplete:()=>d.remove() });
+            }, 400); 
         }
 
-        // --- 信件与通用逻辑 ---
         function openLetter() {
             UI.giftBox.style.display = 'none';
             UI.letterOverlay.style.display = 'block';
             UI.letterModal.style.display = 'block';
-            gsap.to(UI.letterOverlay, { opacity: 1, duration: 0.5 });
-            gsap.to(UI.letterModal, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out" });
-            UI.secretBtnContainer.style.display = 'none';
             
-            if(!UI.letterContent.innerHTML) {
-                typeWriter(CONFIG.letterText, UI.letterContent, () => {
+            gsap.fromTo(UI.letterModal, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)" });
+            gsap.to(UI.letterOverlay, { opacity: 1, duration: 0.5 });
+            UI.secretBtnContainer.style.display = 'none';
+
+            if(isLetterRead) {
+                UI.letterContent.innerHTML = CONFIG.letterText.replace(/\^\d+/g, '');
+                UI.secretBtnContainer.style.display = 'block';
+                UI.secretBtnContainer.style.opacity = 1;
+            } else {
+                UI.letterContent.innerHTML = '';
+                typeWriter(CONFIG.letterText, UI.letterContent, 50, () => {
+                    isLetterRead = true;
                     UI.secretBtnContainer.style.display = 'block';
                     gsap.from(UI.secretBtnContainer, { opacity: 0, y: 10, duration: 0.5 });
                 });
@@ -764,40 +867,39 @@
 
         function showSecretMessage() {
             UI.secretBtnContainer.style.display = 'none';
-            gsap.to(UI.letterContent, { opacity: 0, duration: 0.5, onComplete: () => {
+            gsap.to(UI.letterContent, { opacity: 0, duration: 0.3, onComplete: () => {
                 UI.letterContent.innerHTML = '';
                 UI.letterContent.style.opacity = 1;
-                typeWriter(CONFIG.secretText, UI.letterContent);
+                typeWriter(CONFIG.secretText, UI.letterContent, 50);
             }});
         }
 
         function closeLetter() {
-            gsap.to(UI.letterOverlay, { opacity: 0, duration: 0.3 });
-            gsap.to(UI.letterModal, { opacity: 0, scale: 0.9, duration: 0.3, onComplete: () => {
+            gsap.to(UI.letterOverlay, { opacity: 0, duration: 0.4 });
+            gsap.to(UI.letterModal, { opacity: 0, scale: 0.8, duration: 0.4, onComplete: () => {
                 UI.letterOverlay.style.display = 'none';
                 UI.letterModal.style.display = 'none';
-                UI.letterContent.innerHTML = '';
-                UI.secretBtnContainer.style.display = 'none';
-                if(isCandleOut) UI.giftBox.style.display = 'flex';
+                // 关键修改：关闭信件后，礼物盒不再显示，防止挡住照片
             }});
         }
 
-        function typeWriter(text, element, callback) {
+        function typeWriter(text, element, speed, callback) {
             let i = 0;
-            element.textContent = '';
+            const cleanText = text; 
             function type() {
-                if(i < text.length) {
-                    const char = text.charAt(i);
+                if(i < cleanText.length) {
+                    const char = cleanText.charAt(i);
                     if(char === '^') {
-                        let space = text.indexOf(' ', i);
-                        if (space === -1) space = text.indexOf('\n', i);
-                        if (space === -1) space = text.length;
-                        const ms = parseInt(text.substring(i+1, space));
-                        if (!isNaN(ms)) { i = space + 1; setTimeout(type, ms); return; }
+                        let space = cleanText.indexOf(' ', i);
+                        if(space === -1) space = cleanText.indexOf('\n', i);
+                        if(space === -1) space = cleanText.length;
+                        i = space + 1; 
+                        setTimeout(type, 10); 
+                        return;
                     }
                     element.textContent += char;
                     i++;
-                    setTimeout(type, 50);
+                    setTimeout(type, speed);
                 } else {
                     if(callback) callback();
                 }
@@ -847,15 +949,17 @@
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-            uniforms.uScale.value = renderer.getPixelRatio();
+            if(uniforms) uniforms.uScale.value = renderer.getPixelRatio();
+            if(bokehUniforms) bokehUniforms.uScale.value = renderer.getPixelRatio();
         }
 
         function animate() {
             requestAnimationFrame(animate);
-            uniforms.uTime.value += 0.01;
+            const time = performance.now() * 0.001;
+            if(uniforms) uniforms.uTime.value = time;
+            if(bokehUniforms) bokehUniforms.uTime.value = time;
             controls.update();
             
-            // 烛火抖动
             if(!isCandleOut && particleSystem) {
                 const pos = particleSystem.geometry.attributes.position.array;
                 for(let i of flameParticles) {
@@ -864,10 +968,8 @@
                 }
                 particleSystem.geometry.attributes.position.needsUpdate = true;
             }
-            
-            if(photoMesh && isCandleOut) {
-                photoMesh.position.y = Math.sin(uniforms.uTime.value) * 0.1;
-            }
+            if(photoMesh && isCandleOut) photoMesh.position.y = Math.sin(time) * 0.1;
+            if(backgroundStars) backgroundStars.rotation.y += 0.0005;
             renderer.render(scene, camera);
         }
 
